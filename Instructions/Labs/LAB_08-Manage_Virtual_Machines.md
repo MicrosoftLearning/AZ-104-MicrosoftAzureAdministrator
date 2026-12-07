@@ -47,6 +47,8 @@ In this task, you will deploy two Azure virtual machines into different availabi
 
 1. Search for and select `Virtual machines`, on the **Virtual machines** blade, click **+ Create**, and then select in the drop-down **virtual machine**. Notice your other choices.
 
+1. On the **Basics** tab, if a banner identifies a preview of the new Create-VM experience, select **Click here to access the previous experience** before continuing.
+
 1. On the **Basics** tab, in the **Availability zone** drop down menu, place a checkmark next to **Zone 2**. This should select both **Zone 1** and **Zone 2**.
 
     >**Note**: This will deploy two virtual machines in the selected region, one in each zone. You achieve the 99.99% uptime SLA because you have at least two VMs distributed across at least two zones. In the scenario where you might only need one VM, it is a best practice to still deploy the VM to another zone.

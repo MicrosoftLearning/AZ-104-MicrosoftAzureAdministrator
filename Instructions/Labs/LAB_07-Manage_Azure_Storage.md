@@ -232,28 +232,23 @@ In this task, you will create and configure Azure File shares. You will use Stor
 
 1. Take the defaults for other parameters, select **Review + create**, and then **Create**.
 
-1. Wait for the virtual network to deploy, and then select **Go to resource**.
-
-1. In the **Settings** section, select the **Service endpoints** blade.
-    + Select **Add**. 
-    + In the **Service** drop-down select **Microsoft.Storage**.
-    + Leave the **Service endpoint policies** dropdown at its default of **0 selected**.
-    + In the **Subnets** drop-down check the **Default** subnet.
-    + Click **Add** to save your changes.  
-
-1. Return to your storage account.
+1. Wait for the virtual network to deploy, and then return to your storage account.
 
 1. In the **Security + networking** blade, select **Networking**.
 
 1. Under **Public network access** select **Manage**. 
 
-1. Select **Add a virtual network** and then **Add existing network**.
+1. Select **Add a virtual network** and then **Add existing virtual network**.
 
-1. Select **vnet1** and **default** subnet, select **Add**.
+1. In the **Add networks** pane, select **vnet1** and the **default** subnet.
+
+1. If the **Microsoft.Storage** service endpoint is not enabled, select **Enable**. Wait for the service endpoint status to show **Enabled**.
+
+1. Select **Add** to add the subnet to the storage account network rules.
 
 1. In the **IPv4 Addresses** section, **Delete** your machine IP address. Allowed traffic should only come from the virtual network. 
 
-1. Be sure to **Save** your changes.
+1. Select **Save** and wait for confirmation that the resource settings were saved.
 
     >**Note:** The storage account should now only be accessed from the virtual network you just created. 
 

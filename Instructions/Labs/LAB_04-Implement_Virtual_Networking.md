@@ -43,7 +43,7 @@ These virtual networks and subnets are structured in a way that accommodates exi
 
 + Task 1: Create a virtual network with subnets using the portal.
 + Task 2: Create a virtual network and subnets using a template.
-+ Task 3: Create and configure communication between an Application Security Group and a Network Security Group.
++ Task 3: Control network traffic with network and application security groups.
 + Task 4: Configure public and private Azure DNS zones.
   
 ## Task 1: Create a virtual network with subnets using the portal
@@ -163,9 +163,9 @@ In this task, you create the ManufacturingVnet virtual network and associated su
 
 >**Note:** If you have to deploy more than one time you may find some resources were successfully completed and the deployment is failing. You can manually remove those resources and try again. 
    
-## Task 3: Create and configure communication between an Application Security Group and a Network Security Group
+## Task 3: Control network traffic with network and application security groups
 
-In this task, we create an Application Security Group and a Network Security Group. The NSG will have an inbound security rule that allows traffic from the ASG. The NSG will also have an outbound rule that denies access to the internet. 
+In this task, you create an Application Security Group (ASG) for web servers and a Network Security Group (NSG). You configure an inbound NSG rule to allow HTTP and HTTPS traffic to web-server network interfaces in the ASG. You also configure an outbound rule that denies access to the internet.
 
 ### Create the Application Security Group (ASG)
 
@@ -182,7 +182,7 @@ In this task, we create an Application Security Group and a Network Security Gro
 
 1. Click **Review + create** and then after the validation click **Create**.
 
->**Note:** At this point, you would associate the ASG with virtual machine(s). These machines will be affected by the inbound NSG rule you create in the next task.  
+>**Note:** This lab does not deploy virtual machines. In a workload, you would associate the network interfaces of web-server VMs in **SharedServicesSubnet** with **asg-web**. The inbound NSG rule will use the ASG to identify its destinations.
 
 ### Create the Network Security Group and associate it with CoreServicesVnet
 
@@ -212,7 +212,7 @@ In this task, we create an Application Security Group and a Network Security Gro
 
 1. Click **OK** to save the association.
 
-### Configure an inbound security rule to allow ASG traffic
+### Configure an inbound security rule to allow web traffic to the ASG
 
 1. Continue working with your NSG. In the **Settings** area, select **Inbound security rules**.
 
@@ -220,14 +220,14 @@ In this task, we create an Application Security Group and a Network Security Gro
 
 1. Select **+ Add**.
 
-1. On the **Add inbound security rule** blade, use the following information to add an inbound port rule. This rule allows ASG traffic. When you are finished, select **Add**.
+1. On the **Add inbound security rule** blade, use the following information to add an inbound port rule. This rule allows HTTP and HTTPS traffic from any source to network interfaces in **asg-web**. When you are finished, select **Add**.
 
     | Setting | Value |
     | -- | -- |
-    | Source | **Application security group** |
-    | Source application security groups | **asg-web** |
+    | Source | **Any** |
     | Source port ranges |  * |
-    | Destination | **Any** |
+    | Destination | **Application security group** |
+    | Destination application security groups | **asg-web** |
     | Service | **Custom** (notice your other choices) |
     | Destination port ranges | **80,443** |
     | Protocol | **TCP** |

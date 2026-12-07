@@ -57,7 +57,7 @@ In this task, you create an Azure web app. Azure App Services is a Platform As a
     | Resource group | `az104-rg9` (If necessary, select **Create new**) |
     | Web app name | any globally unique name |
     | Publish | **Code** |
-    | Runtime stack | **PHP 8.2** |
+    | Runtime stack | **PHP 8.5** |
     | Operating system | **Linux** |
     | Region | **East US** |
     | Pricing plans | **Premium V3 P1V3** |
@@ -110,7 +110,7 @@ In this task, you will configure Web App deployment settings. Deployment setting
 
 1. If an alert banner appears stating "SCM basic authentication is disabled for your app", select **Enable here** and complete the steps to enable it. 
    
-1. In the **Source** drop-down list, select **External Git**. Notice the other choices. 
+1. Select **Manual Deployment (Push)**. In the **Source** drop-down list, select **External Git**. Notice the other choices.
 
 1. In the repository field, enter `https://github.com/Azure-Samples/php-docs-hello-world`
 
@@ -146,27 +146,30 @@ In this task, you will swap the staging slot with the production slot. Swapping 
 
 ## Task 5: Configure and test autoscaling of the Azure Web App
 
-In this task, you will configure autoscaling of Azure Web App. Autoscaling enables you to maintain optimal performance for your web app when traffic to the web app increases. To determine when the app should scale you can monitor metrics like CPU usage, memory, or bandwidth.
+In this task, you will configure automatic scaling of your Azure web app based on incoming HTTP traffic. Automatic scaling adds instances as demand increases, up to the maximum burst configured for the App Service plan. Rules based scaling instead uses metrics, such as CPU usage, or schedules to determine when to scale.
+
+1. On the production web app's **Overview** blade, note the **App Service plan** name.
+
+1. Open **Cloud Shell**. Run the following commands, replacing the plan and web app names with your own values. Wait for the first command to complete successfully before running the second command.
+
+    ```sh
+    az appservice plan update --resource-group az104-rg9 --name <your-app-service-plan-name> --elastic-scale true
+    az webapp update --resource-group az104-rg9 --name <your-web-app-name> --slot staging --minimum-elastic-instance-count 1
+    ```
+
+    >**Note:** Automatic scaling must be enabled on the App Service plan before you update the staging slot's minimum elastic instance count. Selecting **Automatic** in the portal without saving does not enable it.
 
 1. In the left pane, in the **App Service plan** section, select **Scale out**.
 
-    >**Note:** Ensure you are working on the production slot, not the staging slot.  
+    >**Note:** Ensure you are working on the production slot, not the staging slot.
 
-1. From the **Scaling** section, select **Automatic**. Notice the **Rules Based** option. Rules based scaling can be configured for different app metrics. 
+1. From the **Scaling** section, select **Automatic**. Notice the **Rules Based** option. Rules based scaling can be configured for different app metrics.
 
-1. In the **Maximum burst** field, select **2**. Set **Minimum instances** to 1.
-
-1. If you have a staging slot, open **Azure Cloud Shell** and run the following command to set the staging slot minimum elastic instance count to 1 before selecting **Save**:
-
-   ```bash
-   az webapp update --resource-group az104-rg9 --name <your-web-app-name> --slot staging --minimum-elastic-instance-count 1
-   ```
-
-    >**Note:** Replace `<your-web-app-name>` with your app name. After the command succeeds, return to **Scale out** on the production web app and select **Save**.
+1. In the **Maximum burst** field, select **2**. Leave **Minimum instances** and **Always ready instances** at their current values.
 
     ![Screenshot of the autoscale page.](../media/az104-lab09a-autoscale.png)
 
-1. Select **Save**.
+1. Select **Save** and wait for confirmation that the scaling settings were updated.
 
 1. Select **Diagnose and solve problems** (left pane of the web app main page).
 
@@ -187,9 +190,9 @@ In this task, you will configure autoscaling of Azure Web App. Autoscaling enabl
 
 1. Navigate to the test (it is listed on the home page). 
 
-1. Refresh and review the live metrics including **Virtual users**, **Response time**, and **Requests/sec**.
+1. Refresh the browser page and review the test metrics including **Virtual users**, **Response time**, and **Requests/sec**.
 
-1. Select **Stop** to initiate the stop request, then select **Stop** again in the confirmation dialog to complete the test run. You don't need to wait for the test to complete. 
+1. If the test is still running, select **Stop** to initiate the stop request, then select **Stop** again in the confirmation dialog to complete the test run. You don't need to wait for the test to complete.
 
 ## Cleanup your resources
 
