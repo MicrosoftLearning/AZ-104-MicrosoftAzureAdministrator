@@ -297,12 +297,12 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
     | Metric namespace | **Virtual Machine Host** |
     | Metric name | **Percentage CPU** (review your other choices) |
     | Operator | **Greater than** |
-    | Metric threshold to trigger scale action | **70** |
+    | Metric threshold to trigger scale action | **`70`** |
     | Duration (minutes) | **10** |
     | Time grain statistic | **Average** |
     | Operation | **Increase percent by** (change the default) |
     | Cool down (minutes) | **5** |
-    | Percentage | **50** |
+    | Percentage | **`50`** |
 
     >**Note**: The default of Operation is "Increase count by",you need to change it to "Increase percent by"
 
@@ -321,9 +321,9 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
     | Setting | Value |
     | --- | --- |
     | Operator | **Less than** |
-    | Threshold | **30** |
+    | Threshold | **`30`** |
     | Operation | **decrease percentage by** (review your other choices) |
-    | Percentage | **50** |
+    | Percentage | **`50`** |
 
 1. Be sure to **Save** your changes.
 
@@ -335,9 +335,9 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
     | Setting | Value |
     | --- | --- |
-    | Minimum | **2** |
-    | Maximum | **10** |
-    | Default | **2** |
+    | Minimum | **`2`** |
+    | Maximum | **`10`** |
+    | Default | **`2`** |
 
 1. Be sure to **Save** your changes
 
@@ -351,7 +351,7 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
 1. Be sure to select **PowerShell**. If necessary, configure the shell storage.
 
-1. Run the following command to create a virtual machine. When prompted, provide a username and password to create the local administrator account on the VM. While you wait check out the [New-AzVM](https://learn.microsoft.com/powershell/module/az.compute/new-azvm?view=azps-11.1.0) command reference for all the parameters associated with creating a virtual machine.
+1. Run the following command to create a virtual machine. When prompted, use `localadmin` as the username and provide a secure password to create the local administrator account on the VM. While you wait check out the [New-AzVM](https://learn.microsoft.com/powershell/module/az.compute/new-azvm?view=azps-11.1.0) command reference for all the parameters associated with creating a virtual machine.
 
     ```powershell
     New-AzVm `
@@ -377,7 +377,7 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
 1. Verify your new virtual machine is listed and the **Status** is **Running**.
 
-1. Use **Stop-AzVM** to deallocate your virtual machine. Type **Yes** to confirm.
+1. Use **Stop-AzVM** to deallocate your virtual machine. Type **`Y`** to confirm.
 
     ```powershell
     Stop-AzVM `

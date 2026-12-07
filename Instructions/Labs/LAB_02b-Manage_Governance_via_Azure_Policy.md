@@ -67,8 +67,8 @@ In this task, you will create and assign a tag to an Azure resource group via th
 
     | Setting | Value |
     | --- | --- |
-    | Name | Cost Center |
-    | Value | 000 |
+    | Name | `Cost Center` |
+    | Value | `000` |
 
 1. Select **Review + Create**, and then select **Create**.
 
