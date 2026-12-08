@@ -47,6 +47,8 @@ In this task, you will deploy two Azure virtual machines into different availabi
 
 1. Search for and select `Virtual machines`, on the **Virtual machines** blade, click **+ Create**, and then select in the drop-down **virtual machine**. Notice your other choices.
 
+1. On the **Basics** tab, if a banner identifies a preview of the new Create-VM experience, select **Click here to access the previous experience** before continuing.
+
 1. On the **Basics** tab, in the **Availability zone** drop down menu, place a checkmark next to **Zone 2**. This should select both **Zone 1** and **Zone 2**.
 
     >**Note**: This will deploy two virtual machines in the selected region, one in each zone. You achieve the 99.99% uptime SLA because you have at least two VMs distributed across at least two zones. In the scenario where you might only need one VM, it is a best practice to still deploy the VM to another zone.
@@ -295,12 +297,12 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
     | Metric namespace | **Virtual Machine Host** |
     | Metric name | **Percentage CPU** (review your other choices) |
     | Operator | **Greater than** |
-    | Metric threshold to trigger scale action | **70** |
+    | Metric threshold to trigger scale action | **`70`** |
     | Duration (minutes) | **10** |
     | Time grain statistic | **Average** |
     | Operation | **Increase percent by** (change the default) |
     | Cool down (minutes) | **5** |
-    | Percentage | **50** |
+    | Percentage | **`50`** |
 
     >**Note**: The default of Operation is "Increase count by",you need to change it to "Increase percent by"
 
@@ -319,9 +321,9 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
     | Setting | Value |
     | --- | --- |
     | Operator | **Less than** |
-    | Threshold | **30** |
+    | Threshold | **`30`** |
     | Operation | **decrease percentage by** (review your other choices) |
-    | Percentage | **50** |
+    | Percentage | **`50`** |
 
 1. Be sure to **Save** your changes.
 
@@ -333,9 +335,9 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
     | Setting | Value |
     | --- | --- |
-    | Minimum | **2** |
-    | Maximum | **10** |
-    | Default | **2** |
+    | Minimum | **`2`** |
+    | Maximum | **`10`** |
+    | Default | **`2`** |
 
 1. Be sure to **Save** your changes
 
@@ -349,7 +351,7 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
 1. Be sure to select **PowerShell**. If necessary, configure the shell storage.
 
-1. Run the following command to create a virtual machine. When prompted, provide a username and password to create the local administrator account on the VM. While you wait check out the [New-AzVM](https://learn.microsoft.com/powershell/module/az.compute/new-azvm?view=azps-11.1.0) command reference for all the parameters associated with creating a virtual machine.
+1. Run the following command to create a virtual machine. When prompted, use `localadmin` as the username and provide a secure password to create the local administrator account on the VM. While you wait check out the [New-AzVM](https://learn.microsoft.com/powershell/module/az.compute/new-azvm?view=azps-11.1.0) command reference for all the parameters associated with creating a virtual machine.
 
     ```powershell
     New-AzVm `
@@ -375,7 +377,7 @@ In this task, you scale the virtual machine scale set using a custom scale rule.
 
 1. Verify your new virtual machine is listed and the **Status** is **Running**.
 
-1. Use **Stop-AzVM** to deallocate your virtual machine. Type **Yes** to confirm.
+1. Use **Stop-AzVM** to deallocate your virtual machine. Type **`Y`** to confirm.
 
     ```powershell
     Stop-AzVM `
