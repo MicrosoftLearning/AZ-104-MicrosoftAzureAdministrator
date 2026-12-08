@@ -101,7 +101,7 @@ In this task, you will assign the built-in *Require a tag and its value on resou
     | --- | --- |
     | Assignment name | `Require Cost Center tag and its value on resources` |
     | Description | `Require Cost Center tag and its value on all resources in the resource group`|
-    | Policy enforcement | Enabled |
+    | Policy enforcement | Default (enforcement) |
 
     >**Note**: The **Assignment name** is automatically populated with the policy name you selected, but you can change it. The **Description** is optional. Notice you can disable the policy at any time. 
 
@@ -128,6 +128,7 @@ In this task, you will assign the built-in *Require a tag and its value on resou
     | --- | --- |
     | Resource group | **az104-rg2** |
     | Storage account name | *any globally unique combination of between 3 and 24 lower case letters and digits, starting with a letter* |
+    | Primary Service | **Azure Blob Storage or Azure Data Lake Storage** | 
 
 1. Select **Review** and then click **Create**.
 
@@ -164,7 +165,7 @@ In this task, we will use the new policy definition to remediate any non-complia
     | --- | --- |
     | Assignment name | `Inherit the Cost Center tag and its value 000 from the resource group if missing` |
     | Description | `Inherit the Cost Center tag and its value 000 from the resource group if missing` |
-    | Policy enforcement | Enabled |
+    | Policy enforcement | Default (enforcement) |
 
 1. Click **Next** and set **Parameters** to the following values:
 
@@ -187,7 +188,7 @@ In this task, we will use the new policy definition to remediate any non-complia
 
     >**Note**: To verify that the new policy assignment is in effect, you will create another Azure storage account in the same resource group without explicitly adding the required tag. 
     
-    >**Note**: It might take between 5 and 10 minutes for the policy to take effect.
+    >**Note**: It might take between 5 and 10 minutes for the policy to take effect. Deploying another storage account without tags should inherit immediately. 
 
 1. Search for and select `Storage Account` and click **+ Create**. 
 
