@@ -51,7 +51,7 @@ In this task, you create a core services virtual network with a virtual machine.
 
 1. From the virtual machines page, select **Create** then select **Virtual machine**.
 
-1. On the Basics tab, use the following information to complete the form, and then select **Next : Disks >**. For any setting not specified, leave the default value.
+1. On the Basics tab, use the following information to complete the form, and then select **Next**. For any setting not specified, leave the default value.
  
     | Setting | Value | 
     | --- | --- |
@@ -72,20 +72,20 @@ In this task, you create a core services virtual network with a virtual machine.
 
     ![Screenshot of Basic virtual machine creation page. ](../media/az104-lab05-createcorevm.png)
    
-1. On the **Disks** tab take the defaults and then select **Next : Networking >**.
+1. On the **Disks** tab take the defaults and then select **Next**.
 
-1. On the **Networking** tab, for Virtual network, select **Create new**.
+1. On the **Networking** tab, for Virtual network, select **Edit virtual network**.
 
 1. Use the following information to configure the virtual network, and then select **OK**. If necessary, remove or replace the existing information.
 
     | Setting | Value | 
     | --- | --- |
     | Name | `CoreServicesVnet` (Create or edit) |
-    | Address range | `10.0.0.0/16`  |
+    | Starting address | `10.0.0.0/16`  |
     | Subnet Name | `Core` | 
-    | Subnet address range | `10.0.0.0/24` |
+    | Starting address | `10.0.0.0/24` |
 
-1. Select the **Monitoring** tab. For Boot diagnostics, select **Disable**.
+1. Select the **Monitoring** tab. For Boot diagnostics, select **Disabled**.
 
 1. Select **Review + create**, and then select **Create**.
 
@@ -101,7 +101,7 @@ In this task, you create a manufacturing services virtual network with a virtual
 
 1. From the virtual machines page, select **Create** then select **Virtual machine**.
 
-1. On the Basics tab, use the following information to complete the form, and then select **Next : Disks >**. For any setting not specified, leave the default value.
+1. On the Basics tab, use the following information to complete the form, and then select **Next**. For any setting not specified, leave the default value.
  
     | Setting | Value | 
     | --- | --- |
@@ -120,20 +120,20 @@ In this task, you create a manufacturing services virtual network with a virtual
     > [!NOTE]
     > Use **Standard_D2s_v5** first. If the size is unavailable or Azure lacks capacity, select **Standard_D2s_v6**. If that size is also unavailable, select **Standard_D2s_v7**.
 
-1. On the **Disks** tab take the defaults and then select **Next : Networking >**.
+1. On the **Disks** tab take the defaults and then select **Next**.
 
-1. On the Networking tab, for Virtual network, select **Create new**.
+1. On the Networking tab, for Virtual network, select **Edit virtual network**.
 
 1. Use the following information to configure the virtual network, and then select **OK**.  If necessary, remove or replace the existing address range.
 
     | Setting | Value | 
     | --- | --- |
     | Name | `ManufacturingVnet` |
-    | Address range | `172.16.0.0/16`  |
+    | Starting address | `172.16.0.0/16`  |
     | Subnet Name | `Manufacturing` |
-    | Subnet address range | `172.16.0.0/24` |
+    | Starting address | `172.16.0.0/24` |
 
-1. Select the **Monitoring** tab. For Boot Diagnostics, select **Disable**.
+1. Select the **Monitoring** tab. For Boot Diagnostics, select **Disabled**.
 
 1. Select **Review + create**, and then select **Create**.
 

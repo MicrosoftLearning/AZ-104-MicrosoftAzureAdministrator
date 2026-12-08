@@ -54,6 +54,7 @@ In this task, you will create and configure a storage account. The storage accou
     | Storage account name  | any globally unique name between 3 and 24 in length consisting of letters and digits |
     | Region                | **(US) East US**  |
     | Primary service       | **Azure Blob Storage or Azure Data Lake Storage** |
+    | Primary service | **Azure Blob Storage or Azure Data Lake Storage** |
     | Performance           | **Standard** (notice the Premium option) |
     | Redundancy            | **Geo-redundant storage** (notice the other options)|
     | Make read access to data available in the event of regional unavailability. | Check the box |
@@ -80,9 +81,9 @@ In this task, you will create and configure a storage account. The storage accou
 
     + Under Public network access, click **Manage** to open the Public network access configuration blade.
       
-    + Set **Public network access** to **Enabled**. Set **Public network access scope** to **Enable from selected networks**.
+    + Set **Public network access** to **Enable**. Set **Public network access scope** to **Enable from selected networks**.
       
-    + In the **Resource settings: Virtual networks, IP Addresses and exceptions** section, Add your client IPv4 address.
+    + Scroll down to the **IPv4 Addresses** section, and select **+ Add your client IPv4 address**.
       
     + Save your changes. If an informational banner appears suggesting you associate a network security perimeter, you can disregard it and continue.
   
@@ -117,7 +118,7 @@ In this task, you will create a blob container and upload an image. Blob contain
 
     ![Screenshot of create a container.](../media/az104-lab07-create-container.png)
 
-1. On your container, scroll to the ellipsis (...) on the far right, select **Access policy**.
+1. On your container, select the ellipsis (...) on the far right, select **Access policy**.
 
 1. If a warning appears stating that authorization with Shared Key is disabled for the account, you can disregard it and continue. 
 

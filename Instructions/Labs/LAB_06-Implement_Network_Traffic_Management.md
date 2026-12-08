@@ -201,7 +201,7 @@ In this task, you implement an Azure Application Gateway in front of two Azure v
 
     > **Note**: This subnet will be used by the Azure Application Gateway. The Application Gateway requires a dedicated subnet of /27 or larger size.
 
-1. In the Azure portal, search and select `Application gateways` and, on the **Application gateways** blade, click **+ Create**.
+1. In the Azure portal, search and select `Application gateway` and, on the **Application gateways** blade, click **+ Create** and then select **Application gateway**.
 
 1. On the **Basics** tab, specify the following settings (leave others with their default values):
 
@@ -301,7 +301,7 @@ In this task, you implement an Azure Application Gateway in front of two Azure v
 
 1. Select **Next : Review + create >** and then click **Create**.
 
-    > **Note**: Wait for the Application Gateway instance to be created. This will take approximately 5-10 minutes. While you wait consider reviewing some of the self-paced training links at the end of this page.
+    > **Note**: Wait for the Application Gateway instance to be created. This will take approximately 10-15 minutes. While you wait consider reviewing some of the self-paced training links at the end of this page.
 
 1. After the application gateway deploys, search for and select **az104-appgw**.
 
